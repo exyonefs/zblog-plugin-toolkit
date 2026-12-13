@@ -1,16 +1,24 @@
 (function ($) {
   'use strict';
 
-  var config = window.ExtraApiEditorAssistantConfig || {};
+  var config = window.ExyoneToolkitAssistConfig || {};
   var autoAlias = isEnabled(config.auto_alias);
   var reorderEditor = isEnabled(config.reorder_editor);
+
+  var CHARSETS = {
+    alnum: 'abcdefghijklmnopqrstuvwxyz0123456789',
+    lower: 'abcdefghijklmnopqrstuvwxyz',
+    upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    num: '0123456789',
+    hex: '0123456789abcdef',
+    url: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+  };
 
   function isEnabled(value) {
     return value !== false && value !== 0 && value !== '0' &&
       value !== 'off' && value !== 'close';
   }
 
-  // localStorage 封装
   var lsObj = {
     setItem: function (key, value) {
       localStorage.setItem(key, JSON.stringify(value));
@@ -27,7 +35,6 @@
     }
   };
 
-  // 自动插入摘要分隔符
   function fnEdtMore() {
     var strMore;
     if (typeof window.EDITORMD === 'object') {
@@ -45,18 +52,33 @@
     window.editor_api.editor.intro.put('');
   }
 
-  // 别名占位符渲染工具
-  function pad2(value) {
-    return ('0' + value.toString()).slice(-2);
+  function pad(value, length) {
+    var out = String(value);
+    while (out.length < length) {
+      out = '0' + out;
+    }
+    return out.slice(-length);
   }
 
-  function randomString(length) {
-    var chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  function pad2(value) {
+    return pad(value, 2);
+  }
+
+  function randomString(length, type) {
+    var chars = CHARSETS[type || 'alnum'];
     var out = '';
     for (var i = 0; i < length; i++) {
       out += chars.charAt(Math.floor(Math.random() * chars.length));
     }
     return out;
+  }
+
+  function uuid4() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.floor(Math.random() * 16);
+      var v = c === 'x' ? r : ((r & 0x3) | 0x8);
+      return v.toString(16);
+    });
   }
 
   function clampLength(value, fallback) {
@@ -75,32 +97,68 @@
       .replace(/^-+|-+$/g, '');
   }
 
-  function renderAlias(format) {
-    var date = new Date();
-    var randomLength = clampLength(config.random_length, 12);
+  function renderAlias(format, ctx) {
+    ctx = ctx || {};
+    var date = ctx.date || new Date();
+    var year = date.getFullYear();
+    var shortYear = year % 100;
+    var month = date.getMonth() + 1;
+    var day = date.getDate();
+    var hour = date.getHours();
+    var minute = date.getMinutes();
+    var second = date.getSeconds();
+    var millis = date.getTime();
+    var seq = ctx.seq || 1;
+
     var tokens = {
-      Y: date.getFullYear().toString(),
-      y: pad2(date.getFullYear() % 100),
-      m: pad2(date.getMonth() + 1),
-      d: pad2(date.getDate()),
-      timestamp: Math.floor(Date.now() / 1000).toString(),
-      uniqid: Date.now().toString(36) + Math.random().toString(36).slice(2),
-      'str-random': randomString(randomLength),
-      uid: (config.uid === undefined ? 0 : config.uid).toString()
+      Y: String(year),
+      y: pad2(shortYear),
+      m: pad2(month),
+      d: pad2(day),
+      H: pad2(hour),
+      i: pad2(minute),
+      s: pad2(second),
+      w: String(date.getDay()),
+      ymd: pad2(shortYear) + pad2(month) + pad2(day),
+      Ymd: String(year) + pad2(month) + pad2(day),
+      his: pad2(hour) + pad2(minute) + pad2(second),
+      date: String(year) + '-' + pad2(month) + '-' + pad2(day),
+      datetime: String(year) + pad2(month) + pad2(day) + pad2(hour) + pad2(minute) + pad2(second),
+      timestamp: Math.floor(millis / 1000).toString(),
+      'timestamp-ms': millis.toString(),
+      base36: millis.toString(36),
+      uniqid: millis.toString(36) + randomString(6),
+      uuid: uuid4(),
+      nanoid: randomString(21, 'url'),
+      code: randomString(6, 'num'),
+      seq: String(seq),
+      uid: (config.uid === undefined ? 0 : config.uid).toString(),
+      username: sanitizeAlias(config.username || ''),
+      title: sanitizeAlias(ctx.title || '')
     };
+
+    var dynamic = [
+      [/^str-random-(\d+)$/, 'alnum'],
+      [/^str-lower-(\d+)$/, 'lower'],
+      [/^str-upper-(\d+)$/, 'upper'],
+      [/^str-num-(\d+)$/, 'num'],
+      [/^str-hex-(\d+)$/, 'hex']
+    ];
+
     return (format || '{Y}{m}{d}{timestamp}').replace(/\{([A-Za-z0-9_-]+)\}/g, function (match, key) {
       if (tokens[key] !== undefined) {
         return tokens[key];
       }
-      var randomMatch = /^str-random-(\d+)$/.exec(key);
-      if (randomMatch) {
-        return randomString(clampLength(randomMatch[1], randomLength));
+      for (var j = 0; j < dynamic.length; j++) {
+        var found = dynamic[j][0].exec(key);
+        if (found) {
+          return randomString(clampLength(found[1], 8), dynamic[j][1]);
+        }
       }
       return match;
     });
   }
 
-  // 自动别名：按用户模板渲染，localStorage 当日去重
   function fnAutoAlias() {
     var form = document.forms['edit'];
     if (!form || !form.edtAlias || form.edtAlias.value.trim() !== '') {
@@ -120,16 +178,19 @@
       listUsed = [];
     }
 
+    var title = form.edtTitle ? form.edtTitle.value : '';
+    var baseCtx = { date: date, title: title, seq: listUsed.length + 1 };
     var alias = '';
     for (var i = 0; i < 20; i++) {
-      alias = sanitizeAlias(renderAlias(format));
+      var ctx = { date: date, title: title, seq: listUsed.length + 1 + i };
+      alias = sanitizeAlias(renderAlias(format, ctx));
       if (alias !== '' && listUsed.indexOf(alias) === -1) {
         break;
       }
       alias = '';
     }
     if (alias === '') {
-      alias = sanitizeAlias(renderAlias(format));
+      alias = sanitizeAlias(renderAlias(format, baseCtx));
     }
     if (alias === '') {
       return;
@@ -141,7 +202,6 @@
     form.edtAlias.value = alias;
   }
 
-  // 移动别名和 tags 文本框位置
   function fnMove() {
     $('#edtTitle').unwrap();
     $('#alias').appendTo('#divEditTitle').removeClass('editmod2');
@@ -150,7 +210,7 @@
 
   $(function () {
     if (autoAlias) {
-      var aliasLink = $('<a href="javascript:;" class="exyone-toolkit-auto-alias"> 「生成别名」</a>');
+      var aliasLink = $('<a href="javascript:;" class="exyone-toolkit-assist-alias"> 「生成别名」</a>');
       $('#edtAlias').after(aliasLink);
       aliasLink.on('click', function (event) {
         event.preventDefault();
@@ -159,7 +219,7 @@
     }
 
     if ($('.edt-more').length === 0) {
-      var moreLink = $('<a href="javascript:;" data-plugin="exyone-toolkit-editor-assistant" ' +
+      var moreLink = $('<a href="javascript:;" data-plugin="exyone-toolkit-assist-tools" ' +
         'title="插入摘要分隔符" class="edt-more">「摘要分隔」</a>');
       $('#msg').after(moreLink);
       moreLink.on('click', function (event) {

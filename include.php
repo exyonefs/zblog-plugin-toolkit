@@ -1,25 +1,27 @@
 <?php
-#注册插件
-RegisterPlugin("exyone_toolkit", "ActivePlugin_exyone_toolkit");
+/**
+ * Exyone 工具箱 —— 插件入口
+ */
 
-require_once __DIR__ . '/bootstrap.php';
+RegisterPlugin('exyone_toolkit', 'ActivePlugin_exyone_toolkit');
+
+require_once __DIR__ . '/core.php';
 
 function ActivePlugin_exyone_toolkit()
 {
-    exyone_toolkit_active_modules();
+    exyone_toolkit_hooks_register();
 }
 
 function InstallPlugin_exyone_toolkit()
 {
-    exyone_toolkit_install_modules();
+    exyone_toolkit_init_config();
 }
 
 function UninstallPlugin_exyone_toolkit()
 {
-    exyone_toolkit_uninstall_modules();
 }
 
 function UpdatePlugin_exyone_toolkit()
 {
-    exyone_toolkit_update_modules();
+    exyone_toolkit_init_config();
 }

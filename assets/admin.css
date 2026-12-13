@@ -528,3 +528,15 @@
         transition: none;
     }
 }
+
+/* 辅助工具：仅影响文章编辑页 */
+#edtTitle,
+#edtAlias,
+#edtTag {
+  max-width: 520px;
+  width: 99% !important;
+}
+
+div#titleheader {
+  margin: 0;
+}
