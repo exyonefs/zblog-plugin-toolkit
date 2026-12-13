@@ -1,4 +1,5 @@
 <?php
+header('Content-Type: text/html; charset=utf-8');
 require_once '../../../../../zb_system/function/c_system_base.php';
 $zbp->Load();
 $action='root';
@@ -18,12 +19,12 @@ setcookie('adminer_version', '0'); //阻止检查版本
     </head>
     <body>
         loading...
-        <form action="<?php echo htmlspecialchars($engineUrl, ENT_QUOTES, 'UTF-8'); ?>" method="post" id="formular">
+        <form action="<?php echo htmlspecialchars($engineUrl, ENT_QUOTES, 'UTF-8'); ?>" method="post" accept-charset="UTF-8" id="formular">
             <input type="hidden" name="auth[driver]" value="server">
-            <input type="hidden" name="auth[server]" value="<?php echo $option['ZC_MYSQL_SERVER']?>">
-            <input type="hidden" name="auth[username]" value="<?php echo $option['ZC_MYSQL_USERNAME']?>">
-            <input type="hidden" name="auth[password]" value="<?php echo $option['ZC_MYSQL_PASSWORD']?>">
-            <input type="hidden" name="auth[db]" value="<?php echo $option['ZC_MYSQL_NAME']?>">
+            <input type="hidden" name="auth[server]" value="<?php echo htmlspecialchars($option['ZC_MYSQL_SERVER'], ENT_QUOTES, 'UTF-8'); ?>">
+            <input type="hidden" name="auth[username]" value="<?php echo htmlspecialchars($option['ZC_MYSQL_USERNAME'], ENT_QUOTES, 'UTF-8'); ?>">
+            <input type="hidden" name="auth[password]" value="<?php echo htmlspecialchars($option['ZC_MYSQL_PASSWORD'], ENT_QUOTES, 'UTF-8'); ?>">
+            <input type="hidden" name="auth[db]" value="<?php echo htmlspecialchars($option['ZC_MYSQL_NAME'], ENT_QUOTES, 'UTF-8'); ?>">
             <input type="submit" value="Autologin">
         </form>
         <script>

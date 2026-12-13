@@ -1,4 +1,4 @@
-# Exyone 工具箱
+# Exyone的工具箱
 
 Z-BlogPHP 轻量工具箱，只做三件事：数据库控制台、文件管理、辅助工具。
 
@@ -30,7 +30,8 @@ exyone_toolkit/
 ├── main.php                唯一后台入口：仪表盘 / 设置 / 工具转发
 ├── assets/
 │   ├── admin.css           后台与辅助工具样式
-│   └── assist.js           辅助工具脚本
+│   ├── assist.js           辅助工具脚本
+│   └── icons/              后台菜单统一风格 SVG 图标
 ├── vendor/
 │   ├── adminer/            Adminer 运行时与引擎
 │   └── tiny_file_manager/  Tiny File Manager 运行时

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <plugin version="php">
 <id>exyone_toolkit</id>
-<name>Exyone 工具箱</name>
+<name>Exyone的工具箱</name>
 <url>https://blog.exyon.ee</url>
 <note>整合来源：adminer、TinyFileManager（迷你文件管理器）。</note>
-<description>Z-BlogPHP 轻量工具箱，只做三件事：数据库控制台、文件管理、辅助工具。极简目录：单文件内核 core.php、单一后台入口 main.php、两个第三方运行时；没有模块层、配置层和资源层。代码参考规范：Z-BlogPHP 插件 API（plugin.xml / RegisterPlugin / Add_Filter_Plugin / Config / CheckRights / CheckPlugin / MakeTopMenu / MakeLeftMenu）；Halo FormKit settings schema；Tiny File Manager；Adminer 官方单文件引擎。采用 PHP 7.4 语法标准。项目在 https://github.com/exyonefs/zblog-plugin-toolkit 完全开源、免费使用；如果在 Z-BlogPHP 官方应用商店购买，则视为对作者的支持和鼓励，两个版本完全一致。作者：exyone；网站：https://blog.exyon.ee（或 https://exyon.ee）；邮箱：exyone.dev@icloud.com。</description>
+<description>Z-BlogPHP 轻量工具箱，功能如下：数据库控制台、文件管理、辅助工具。极简目录：单文件内核 core.php、单一后台入口 main.php、两个第三方运行时；没有模块层、配置层和资源层。代码参考规范：Z-BlogPHP 插件 API（plugin.xml / RegisterPlugin / Add_Filter_Plugin / Config / CheckRights / CheckPlugin / MakeTopMenu / MakeLeftMenu）；Halo FormKit settings schema；Tiny File Manager；Adminer 官方单文件引擎。采用 PHP 7.4 语法标准。项目在 https://github.com/exyonefs/zblog-plugin-toolkit 完全开源、免费使用；如果在 Z-BlogPHP 官方应用商店购买，则视为对作者的支持和鼓励，两个版本完全一致。作者：exyone；网站：https://blog.exyon.ee（或 https://exyon.ee）；邮箱：exyone.dev@icloud.com。</description>
 <path>main.php</path>
 <include>include.php</include>
 <level>1</level>

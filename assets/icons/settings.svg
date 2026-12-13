@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" color="#2a7ae2" role="img" aria-labelledby="exyone-toolkit-settings-title" focusable="false">
+  <title id="exyone-toolkit-settings-title">工具箱设置</title>
+  <rect x="2" y="2" width="20" height="20" rx="5" fill="#eef4ff"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <path d="M7 9.5h10M7 14.5h10"/>
+    <circle cx="10" cy="9.5" r="2" fill="#eef4ff"/>
+    <circle cx="14" cy="14.5" r="2" fill="#eef4ff"/>
+  </g>
+</svg>

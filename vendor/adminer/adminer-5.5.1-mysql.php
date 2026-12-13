@@ -21,16 +21,6 @@ ZBlogException::$iswarning = false;
 ZBlogException::$isstrict = false;
 ZBlogException::$islogerror = false;
 
-function adminer_object() {
-    class AdminerNoVersionCheck extends Adminer\Adminer {
-        function verifyVersion() {
-            return false;
-        }
-    }
-
-    return new AdminerNoVersionCheck;
-}
-
 const
 VERSION="5.5.1";error_reporting(24575);set_error_handler(function($uc,$wc){return!!preg_match('~^Undefined (array key|offset|index)~',$wc);},E_WARNING|E_NOTICE);$Sc=!preg_match('~^(unsafe_raw)?$~',ini_get("filter.default"));if($Sc||ini_get("filter.default_flags")){foreach(array('_GET','_POST','_COOKIE','_SERVER')as$X){$Li=filter_input_array(constant("INPUT$X"),FILTER_UNSAFE_RAW);if($Li)$$X=$Li;}}if(function_exists("mb_internal_encoding"))mb_internal_encoding("8bit");function
 connection($f=null){return($f?:Db::$instance);}function

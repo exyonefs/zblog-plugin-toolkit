@@ -377,10 +377,10 @@ function exyone_toolkit_hooks_top_menu(&$m)
 function exyone_toolkit_hooks_left_menu(&$m)
 {
     if (exyone_toolkit_cfg_module_enabled('database_console')) {
-        $m[] = MakeLeftMenu('root', '数据管理', exyone_toolkit_tools_url('database'), 'nav_exyone_toolkit_database', 'aExtraApiDatabase', exyone_toolkit_url('logo.png'));
+        $m[] = MakeLeftMenu('root', '数据管理', exyone_toolkit_tools_url('database'), 'nav_exyone_toolkit_database', 'aExtraApiDatabase', exyone_toolkit_url('assets/icons/database.svg'));
     }
     if (exyone_toolkit_cfg_module_enabled('file_explorer')) {
-        $m[] = MakeLeftMenu('root', '文件管理', exyone_toolkit_tools_url('files'), 'nav_exyone_toolkit_files', 'aExtraApiFiles', exyone_toolkit_url('logo.png'));
+        $m[] = MakeLeftMenu('root', '文件管理', exyone_toolkit_tools_url('files'), 'nav_exyone_toolkit_files', 'aExtraApiFiles', exyone_toolkit_url('assets/icons/files.svg'));
     }
-    $m[] = MakeLeftMenu('root', '工具设置', exyone_toolkit_settings_url(), 'nav_exyone_toolkit_settings', 'aExtraApiSettings', exyone_toolkit_url('logo.png'));
+    $m[] = MakeLeftMenu('root', '工具设置', exyone_toolkit_settings_url(), 'nav_exyone_toolkit_settings', 'aExtraApiSettings', exyone_toolkit_url('assets/icons/settings.svg'));
 }

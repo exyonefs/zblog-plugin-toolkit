@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" color="#2a7ae2" role="img" aria-labelledby="exyone-toolkit-files-title" focusable="false">
+  <title id="exyone-toolkit-files-title">文件管理</title>
+  <rect x="2" y="2" width="20" height="20" rx="5" fill="#eef4ff"/>
+  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.6 7.4a1.8 1.8 0 0 1 1.8-1.8h3.1l1.7 2.1h6.4a1.8 1.8 0 0 1 1.8 1.8v8.2a1.8 1.8 0 0 1-1.8 1.8H6.4a1.8 1.8 0 0 1-1.8-1.8z"/>
+    <path d="M9.2 13.2h5.6M9.2 16h3.6"/>
+  </g>
+</svg>
