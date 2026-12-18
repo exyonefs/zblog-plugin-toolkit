@@ -4,7 +4,7 @@
 <name>文章别名生成器</name>
 <url>https://blog.exyon.ee</url>
 <note>单文件插件：按可配置格式与占位符为 Z-BlogPHP 文章自动生成别名（Alias）。</note>
-<description>为 Z-BlogPHP 文章编辑页提供自动别名生成能力。可按自定义格式自由组合日期时间、随机串、UUID/NanoID、当日序号、用户名与文章标题等占位符，并在当日自动去重。插件仅此一项功能，采用单代码文件架构（include.php 同时承担插件注册与后台设置入口），样式与脚本均内联，无第三方运行时。项目在 https://github.com/exyonefs/zblog-plugin-article-alias 完全开源、免费使用；如果在 Z-BlogPHP 官方应用商店购买，则视为对作者的支持和鼓励，两个版本完全一致。作者：exyone；网站：https://blog.exyon.ee（或 https://exyon.ee）；邮箱：exyone.dev@icloud.com。</description>
+<description>为 Z-BlogPHP 文章编辑页提供自动别名生成能力。可按自定义格式自由组合日期时间、随机串、UUID/NanoID、当日序号、用户名与文章标题等占位符，并在当日自动去重。插件仅此一项功能，采用单代码文件架构（include.php 同时承担插件注册与后台设置入口），后台界面使用 Z-BlogPHP 原生样式，脚本内联，无第三方运行时。项目在 https://github.com/exyonefs/zblog-plugin-article-alias 完全开源、免费使用；如果在 Z-BlogPHP 官方应用商店购买，则视为对作者的支持和鼓励，两个版本完全一致。作者：exyone；网站：https://blog.exyon.ee（或 https://exyon.ee）；邮箱：exyone.dev@icloud.com。</description>
 <path>include.php</path>
 <include>include.php</include>
 <level>1</level>

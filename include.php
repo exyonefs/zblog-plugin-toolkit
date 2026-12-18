@@ -2,8 +2,9 @@
 /**
  * 文章别名生成器（Exyone Article Alias）
  *
- * 单文件插件：插件注册、生命周期、配置、后台设置页、样式与脚本全部集中于此。
+ * 单文件插件：插件注册、生命周期、配置、后台设置页与脚本全部集中于此。
  * 唯一功能：在文章编辑页按可配置格式与占位符自动生成别名（Alias），并按日去重。
+ * 后台界面使用 Z-BlogPHP 原生样式，不注入自定义 CSS。
  *
  * 说明：Z-BlogPHP 加载插件时会 include_once 本文件（include.php），
  * 后台「插件管理」入口也直接访问本文件。文件末尾按 ZBP_PATH 是否定义分流两种角色。
@@ -311,90 +312,8 @@ function eaa_get($key)
 }
 
 /* -------------------------------------------------------------------------
- * 内联样式与脚本
+ * 内联脚本
  * ------------------------------------------------------------------------- */
-
-function eaa_css()
-{
-    return <<<'CSS'
-<style>
-:root {
-  --eaa-ink: #1f2933;
-  --eaa-blue: #2a7ae2;
-  --eaa-muted: #6b7280;
-  --eaa-block: #f3f4f6;
-  --eaa-rule: #e5e7eb;
-  --eaa-serif: "Source Serif", Georgia, "Songti SC", serif;
-  --eaa-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-#divMain2 .eaa-section { margin: 0 0 36px; scroll-margin-top: 24px; }
-#divMain2 .eaa-section-title {
-  margin: 0; padding: 0 0 10px; border-bottom: 2px solid var(--eaa-ink);
-  color: var(--eaa-ink); font-family: var(--eaa-sans); font-size: 15px;
-  font-weight: 600; letter-spacing: .06em; line-height: 1.4;
-}
-#divMain2 .eaa-section-desc {
-  margin: 12px 0 0; color: var(--eaa-muted);
-  font-family: var(--eaa-serif); font-size: 13px; line-height: 1.6;
-}
-#divMain2 .eaa-panel { margin: 0; padding: 0; background: #fff; border: 0; border-bottom: 2px solid var(--eaa-ink); }
-#divMain2 .eaa-field {
-  display: flex; gap: 24px; padding: 14px 12px;
-  border-bottom: 1px solid var(--eaa-rule);
-}
-#divMain2 .eaa-field:last-child { border-bottom: 0; }
-#divMain2 .eaa-field-label {
-  flex: 0 0 220px; width: 220px; padding-top: 4px; color: var(--eaa-ink);
-  font-family: var(--eaa-sans); font-size: 12px; font-weight: 500;
-  letter-spacing: .06em; line-height: 1.4;
-}
-#divMain2 .eaa-field-control { flex: 1; min-width: 0; color: var(--eaa-ink); font-family: var(--eaa-serif); font-size: 15px; }
-#divMain2 .eaa-field-control input[type="text"],
-#divMain2 .eaa-field-control input[type="number"],
-#divMain2 .eaa-field-control select,
-#divMain2 .eaa-field-control textarea {
-  width: 100%; max-width: 520px; box-sizing: border-box; padding: 6px 10px;
-  background: #fff; color: var(--eaa-ink); border: 1px solid var(--eaa-rule);
-  border-radius: 4px; box-shadow: none; font-family: var(--eaa-sans); font-size: 13px; line-height: 1.5;
-}
-#divMain2 .eaa-field-control input[type="text"]:focus,
-#divMain2 .eaa-field-control input[type="number"]:focus,
-#divMain2 .eaa-field-control select:focus,
-#divMain2 .eaa-field-control textarea:focus { border-color: var(--eaa-blue); outline: 1px solid var(--eaa-blue); }
-#divMain2 .eaa-field-control input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--eaa-blue); }
-#divMain2 .eaa-field-hint { margin: 8px 0 0; color: var(--eaa-muted); font-family: var(--eaa-serif); font-size: 13px; line-height: 1.6; }
-#divMain2 .eaa-token-table { width: 100%; max-width: 520px; margin: 0; border: 0; border-collapse: collapse; background: transparent; }
-#divMain2 .eaa-token-table th {
-  padding: 4px 8px; border: 0; border-bottom: 1px solid var(--eaa-rule);
-  color: var(--eaa-muted); font-family: var(--eaa-sans); font-size: 12px;
-  font-weight: 500; letter-spacing: .06em; text-align: left;
-}
-#divMain2 .eaa-token-table td {
-  padding: 6px 8px; border: 0; border-bottom: 1px solid var(--eaa-rule);
-  color: var(--eaa-ink); font-family: var(--eaa-sans); font-size: 13px; line-height: 1.5; vertical-align: top;
-}
-#divMain2 .eaa-token-table tbody tr:last-child td { border-bottom: 0; }
-#divMain2 .eaa-token-table code { color: var(--eaa-blue); font-family: Consolas, Monaco, monospace; font-size: 12px; }
-#divMain2 .eaa-submit { margin: 0 0 32px; padding: 0; }
-#divMain2 .eaa-submit .button {
-  height: auto; padding: 8px 20px; background: var(--eaa-blue); color: #fff;
-  border: 1px solid var(--eaa-blue); border-radius: 4px; box-shadow: none; text-shadow: none;
-  font-family: var(--eaa-sans); font-size: 13px; font-weight: 500; letter-spacing: .06em; cursor: pointer;
-}
-#divMain2 .eaa-submit .button:hover { background: #fff; color: var(--eaa-blue); }
-.eaa-alias-btn { margin-left: 8px; color: var(--eaa-blue); font-size: 12px; cursor: pointer; }
-@media (max-width: 720px) {
-  #divMain2 .eaa-field { display: block; }
-  #divMain2 .eaa-field-label { flex: none; width: auto; padding: 0 0 8px; }
-  #divMain2 .eaa-field-control input[type="text"],
-  #divMain2 .eaa-field-control input[type="number"],
-  #divMain2 .eaa-field-control select,
-  #divMain2 .eaa-field-control textarea,
-  #divMain2 .eaa-token-table { max-width: 100%; }
-}
-</style>
-CSS;
-}
 
 function eaa_js()
 {
@@ -553,7 +472,7 @@ function eaa_js()
   }
 
   $(function () {
-    var aliasLink = $('<a href="javascript:;" class="eaa-alias-btn" title="按当前格式生成别名">「生成别名」</a>');
+    var aliasLink = $('<a href="javascript:;" class="button" title="按当前格式生成别名">&nbsp;「生成别名」</a>');
     $('#edtAlias').after(aliasLink);
     aliasLink.on('click', function (event) {
       event.preventDefault();
@@ -577,13 +496,7 @@ function eaa_hooks_register()
     }
     $registered = true;
 
-    Add_Filter_Plugin('Filter_Plugin_Admin_Header', 'eaa_hook_admin_header');
     Add_Filter_Plugin('Filter_Plugin_Admin_Footer', 'eaa_hook_admin_footer');
-}
-
-function eaa_hook_admin_header()
-{
-    echo eaa_css() . "\r\n";
 }
 
 function eaa_hook_admin_footer()
@@ -610,7 +523,7 @@ function eaa_hook_admin_footer()
 
 function eaa_handle_save()
 {
-    if (eaa_get('page') !== 'settings' || !isset($_POST['save'])) {
+    if (!isset($_POST['save'])) {
         return;
     }
     if (function_exists('CheckIsRefererValid')) {
@@ -643,63 +556,64 @@ function eaa_page_settings()
     global $zbp;
 
     eaa_admin_header('文章别名生成器 · 设置');
-    echo eaa_css();
     ?>
     <div id="divMain">
       <div class="divHeader">文章别名生成器</div>
       <div class="SubMenu"></div>
       <div id="divMain2">
-        <form method="post" action="<?php echo eaa_esc(eaa_settings_url()); ?>" class="eaa-form">
+        <p>在文章编辑页按下方格式自动生成别名（Alias）；格式可自由组合占位符，并在当日去重。</p>
+        <form method="post" action="<?php echo eaa_esc(eaa_settings_url()); ?>">
           <input type="hidden" name="csrfToken" value="<?php echo eaa_esc($zbp->GetCSRFToken()); ?>">
-          <section class="eaa-section" id="section-alias">
-            <h3 class="eaa-section-title">别名生成</h3>
-            <p class="eaa-section-desc">在文章编辑页自动填充别名（Alias）；格式由下方占位符自由组合。</p>
-            <div class="eaa-panel">
-              <?php foreach (eaa_cfg_fields() as $field) { ?>
-                <?php
-                $key = $field['key'];
-                $value = eaa_cfg_get($key, isset($field['default']) ? $field['default'] : '');
-                $inputName = 'exyone_article_alias[' . $key . ']';
-                $inputId = 'exyone_article_alias_' . $key;
-                $type = isset($field['type']) ? $field['type'] : 'text';
-                ?>
-                <div class="eaa-field">
-                  <label class="eaa-field-label"<?php if ($type !== 'table') { ?> for="<?php echo eaa_esc($inputId); ?>"<?php } ?>><?php echo eaa_esc($field['label']); ?></label>
-                  <div class="eaa-field-control">
-                    <?php if ($type === 'table') { ?>
-                      <table class="eaa-token-table">
-                        <thead><tr><th>占位符</th><th>含义</th></tr></thead>
-                        <tbody>
-                          <?php foreach ((array)(isset($field['rows']) ? $field['rows'] : array()) as $row) { ?>
-                            <tr><td><code><?php echo eaa_esc($row[0]); ?></code></td><td><?php echo eaa_esc($row[1]); ?></td></tr>
-                          <?php } ?>
-                        </tbody>
-                      </table>
-                    <?php } elseif ($type === 'checkbox') { ?>
-                      <input type="hidden" name="<?php echo eaa_esc($inputName); ?>" value="0">
-                      <input type="checkbox" id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>" value="1"<?php echo ($value == 1) ? ' checked="checked"' : ''; ?>>
-                    <?php } elseif ($type === 'textarea') { ?>
-                      <textarea id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>" rows="5"><?php echo eaa_esc($value); ?></textarea>
-                    <?php } elseif ($type === 'select') { ?>
-                      <select id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>">
-                        <?php foreach ((array)(isset($field['options']) ? $field['options'] : array()) as $optionValue => $optionLabel) { ?>
-                          <option value="<?php echo eaa_esc($optionValue); ?>"<?php echo ((string)$value === (string)$optionValue) ? ' selected="selected"' : ''; ?>><?php echo eaa_esc($optionLabel); ?></option>
+          <table class="tableFull tableBorder">
+            <tr>
+              <th class="td20">配置项</th>
+              <th>设置</th>
+            </tr>
+            <?php foreach (eaa_cfg_fields() as $field) { ?>
+              <?php
+              $key = $field['key'];
+              $value = eaa_cfg_get($key, isset($field['default']) ? $field['default'] : '');
+              $inputName = 'exyone_article_alias[' . $key . ']';
+              $inputId = 'exyone_article_alias_' . $key;
+              $type = isset($field['type']) ? $field['type'] : 'text';
+              ?>
+              <tr>
+                <td><?php if ($type !== 'table') { ?><label for="<?php echo eaa_esc($inputId); ?>"><?php echo eaa_esc($field['label']); ?></label><?php } else { echo eaa_esc($field['label']); } ?></td>
+                <td>
+                  <?php if ($type === 'table') { ?>
+                    <table class="tableFull tableBorder">
+                      <thead><tr><th>占位符</th><th>含义</th></tr></thead>
+                      <tbody>
+                        <?php foreach ((array)(isset($field['rows']) ? $field['rows'] : array()) as $row) { ?>
+                          <tr><td><code><?php echo eaa_esc($row[0]); ?></code></td><td><?php echo eaa_esc($row[1]); ?></td></tr>
                         <?php } ?>
-                      </select>
-                    <?php } elseif ($type === 'number') { ?>
-                      <input type="number" id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>" value="<?php echo eaa_esc($value); ?>">
-                    <?php } else { ?>
-                      <input type="text" id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>" value="<?php echo eaa_esc($value); ?>">
-                    <?php } ?>
-                    <?php if (!empty($field['desc'])) { ?>
-                      <p class="eaa-field-hint"><?php echo eaa_esc($field['desc']); ?></p>
-                    <?php } ?>
-                  </div>
-                </div>
-              <?php } ?>
-            </div>
-          </section>
-          <p class="eaa-submit"><input type="submit" name="save" value="保存设置" class="button"></p>
+                      </tbody>
+                    </table>
+                  <?php } elseif ($type === 'checkbox') { ?>
+                    <label><input type="hidden" name="<?php echo eaa_esc($inputName); ?>" value="0"><input type="checkbox" id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>" value="1"<?php echo ($value == 1) ? ' checked="checked"' : ''; ?>> 启用</label>
+                  <?php } elseif ($type === 'textarea') { ?>
+                    <textarea id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>" rows="5"><?php echo eaa_esc($value); ?></textarea>
+                  <?php } elseif ($type === 'select') { ?>
+                    <select id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>">
+                      <?php foreach ((array)(isset($field['options']) ? $field['options'] : array()) as $optionValue => $optionLabel) { ?>
+                        <option value="<?php echo eaa_esc($optionValue); ?>"<?php echo ((string)$value === (string)$optionValue) ? ' selected="selected"' : ''; ?>><?php echo eaa_esc($optionLabel); ?></option>
+                      <?php } ?>
+                    </select>
+                  <?php } elseif ($type === 'number') { ?>
+                    <input type="number" id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>" value="<?php echo eaa_esc($value); ?>">
+                  <?php } else { ?>
+                    <input type="text" id="<?php echo eaa_esc($inputId); ?>" name="<?php echo eaa_esc($inputName); ?>" value="<?php echo eaa_esc($value); ?>" size="60">
+                  <?php } ?>
+                  <?php if (!empty($field['desc'])) { ?>
+                    <br><small><?php echo eaa_esc($field['desc']); ?></small>
+                  <?php } ?>
+                </td>
+              </tr>
+            <?php } ?>
+            <tr>
+              <td colspan="2"><input type="submit" name="save" value="保存设置" class="button"></td>
+            </tr>
+          </table>
         </form>
       </div>
     </div>

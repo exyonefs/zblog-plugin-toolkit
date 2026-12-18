@@ -22,12 +22,12 @@ Z-BlogPHP 单文件插件：在文章编辑页按可配置格式与占位符自�
 
 ## 目录结构
 
-扁平化、单代码文件架构；CSS 与 JavaScript 均内联在 `include.php` 中，无第三方运行时。
+扁平化、单代码文件架构；JavaScript 内联在 `include.php` 中，后台界面使用 Z-BlogPHP 原生样式，无第三方运行时。
 
 ```text
 zblog-plugin-article-alias/
 ├── plugin.xml    插件声明（<include> 与 <path> 均为 include.php）
-├── include.php   唯一代码文件：配置 / 钩子 / 后台设置页 / 内联样式与脚本
+├── include.php   唯一代码文件：配置 / 钩子 / 后台设置页 / 内联脚本
 ├── logo.png      插件图标
 └── README.md
 ```
