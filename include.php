@@ -579,8 +579,6 @@ function eaa_hooks_register()
 
     Add_Filter_Plugin('Filter_Plugin_Admin_Header', 'eaa_hook_admin_header');
     Add_Filter_Plugin('Filter_Plugin_Admin_Footer', 'eaa_hook_admin_footer');
-    Add_Filter_Plugin('Filter_Plugin_Admin_TopMenu', 'eaa_hook_top_menu');
-    Add_Filter_Plugin('Filter_Plugin_Admin_LeftMenu', 'eaa_hook_left_menu');
 }
 
 function eaa_hook_admin_header()
@@ -604,23 +602,6 @@ function eaa_hook_admin_footer()
     $json = json_encode($config, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
     echo '<script type="text/javascript">window.EAAConfig = ' . $json . ';</script>' . "\r\n";
     echo '<script type="text/javascript">' . eaa_js() . '</script>' . "\r\n";
-}
-
-function eaa_hook_top_menu(&$m)
-{
-    $logo = eaa_url('logo.png');
-    array_unshift($m, MakeTopMenu(
-        'root',
-        '<img src="' . eaa_esc($logo) . '" style="margin:-3px 2px 0 -2px;vertical-align:middle;width:16px;"> 文章别名',
-        eaa_settings_url(),
-        '_self',
-        'topmenu_exyone_article_alias'
-    ));
-}
-
-function eaa_hook_left_menu(&$m)
-{
-    $m[] = MakeLeftMenu('root', '别名设置', eaa_settings_url(), 'nav_exyone_article_alias', 'aExyoneArticleAlias', '', 'icon-gear-fill');
 }
 
 /* -------------------------------------------------------------------------
