@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <plugin version="php">
-<id>exyone_toolkit</id>
-<name>Exyone的工具箱</name>
+<id>exyone_article_alias</id>
+<name>文章别名生成器</name>
 <url>https://blog.exyon.ee</url>
-<note>整合来源：adminer、TinyFileManager（迷你文件管理器）。</note>
-<description>Z-BlogPHP 轻量工具箱，功能如下：数据库控制台、文件管理、辅助工具。极简目录：单文件内核 core.php、单一后台入口 main.php、两个第三方运行时；没有模块层、配置层和资源层。代码参考规范：Z-BlogPHP 插件 API（plugin.xml / RegisterPlugin / Add_Filter_Plugin / Config / CheckRights / CheckPlugin / MakeTopMenu / MakeLeftMenu）；Halo FormKit settings schema；Tiny File Manager；Adminer 官方单文件引擎。采用 PHP 7.4 语法标准。项目在 https://github.com/exyonefs/zblog-plugin-toolkit 完全开源、免费使用；如果在 Z-BlogPHP 官方应用商店购买，则视为对作者的支持和鼓励，两个版本完全一致。作者：exyone；网站：https://blog.exyon.ee（或 https://exyon.ee）；邮箱：exyone.dev@icloud.com。</description>
-<path>main.php</path>
+<note>单文件插件：按可配置格式与占位符为 Z-BlogPHP 文章自动生成别名（Alias）。</note>
+<description>为 Z-BlogPHP 文章编辑页提供自动别名生成能力。可按自定义格式自由组合日期时间、随机串、UUID/NanoID、当日序号、用户名与文章标题等占位符，并在当日自动去重。插件仅此一项功能，采用单代码文件架构（include.php 同时承担插件注册与后台设置入口），样式与脚本均内联，无第三方运行时。项目在 https://github.com/exyonefs/zblog-plugin-article-alias 完全开源、免费使用；如果在 Z-BlogPHP 官方应用商店购买，则视为对作者的支持和鼓励，两个版本完全一致。作者：exyone；网站：https://blog.exyon.ee（或 https://exyon.ee）；邮箱：exyone.dev@icloud.com。</description>
+<path>include.php</path>
 <include>include.php</include>
 <level>1</level>
 <author>
@@ -14,14 +14,14 @@
   <url>https://blog.exyon.ee</url>
 </author>
 <source>
-  <name>zblog-plugin-toolkit</name>
+  <name>zblog-plugin-article-alias</name>
   <email></email>
-  <url>https://github.com/exyonefs/zblog-plugin-toolkit</url>
+  <url>https://github.com/exyonefs/zblog-plugin-article-alias</url>
 </source>
 <adapted>173540</adapted>
-<version>1.0.0</version>
+<version>2.0.0</version>
 <pubdate>2026-12-09</pubdate>
-<modified>2026-12-09</modified>
+<modified>2026-12-18</modified>
 <price>0</price>
 <phpver>7.4</phpver>
 <advanced>

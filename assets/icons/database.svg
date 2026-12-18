@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" color="#2a7ae2" role="img" aria-labelledby="exyone-toolkit-database-title" focusable="false">
-  <title id="exyone-toolkit-database-title">数据库管理</title>
-  <rect x="2" y="2" width="20" height="20" rx="5" fill="#eef4ff"/>
-  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="12" cy="8" rx="6.2" ry="2.4"/>
-    <path d="M5.8 8v8c0 1.33 2.78 2.4 6.2 2.4s6.2-1.07 6.2-2.4V8"/>
-    <path d="M5.8 12c0 1.33 2.78 2.4 6.2 2.4s6.2-1.07 6.2-2.4"/>
-  </g>
-</svg>
